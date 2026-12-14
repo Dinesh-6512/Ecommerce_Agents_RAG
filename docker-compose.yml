@@ -1,0 +1,20 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/rag/chroma_db:/app/rag/chroma_db
+      - ./frontend/public/manuals:/frontend/public/manuals
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://127.0.0.1:8000/api
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
