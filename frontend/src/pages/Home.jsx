@@ -35,24 +35,33 @@ export default function Home() {
 
   return (
     <div>
-      <h1>Simple Shop</h1>
+      <div className="hero-banner">
+        <h1>ShopEasy</h1>
+        <p>Quality tech essentials at everyday prices.</p>
+      </div>
       {message && <div className="message">{message}</div>}
       {error && <div className="error">{error}</div>}
       <div className="grid">
         {products.map((product) => (
           <div key={product.id} className="product-card">
-            <h3>{product.name}</h3>
-            <p className="muted">{product.description}</p>
-            <p className="price">${Number(product.price).toFixed(2)}</p>
-            <p className="muted">Stock: {product.stock}</p>
-            <button
-              type="button"
-              className="btn"
-              disabled={product.stock <= 0}
-              onClick={() => handleAdd(product)}
-            >
-              {product.stock > 0 ? "Add to cart" : "Out of stock"}
-            </button>
+            <div className="product-banner">
+              <span className="product-tag">Featured</span>
+            </div>
+            <div className="product-body">
+              <h3>{product.name}</h3>
+              <p className="muted">{product.description}</p>
+            </div>
+            <div className="product-footer">
+              <span className="price">${Number(product.price).toFixed(2)}</span>
+              <button
+                type="button"
+                className="btn"
+                disabled={product.stock <= 0}
+                onClick={() => handleAdd(product)}
+              >
+                {product.stock > 0 ? "Add to cart" : "Out of stock"}
+              </button>
+            </div>
           </div>
         ))}
       </div>

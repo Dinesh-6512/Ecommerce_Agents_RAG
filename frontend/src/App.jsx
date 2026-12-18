@@ -35,7 +35,7 @@ export default function App() {
       <div className="layout">
         <header className="header">
           <Link to="/" className="brand">
-            Simple Shop
+            ShopEasy
           </Link>
           <nav className="nav">
             <Link to="/">Products</Link>
@@ -50,9 +50,14 @@ export default function App() {
                 <Link to="/register">Register</Link>
               </>
             ) : (
-              <button type="button" className="btn btn-secondary" onClick={handleLogout}>
-                Logout
-              </button>
+              <>
+                <span className={authState.isAdmin ? "profile-badge profile-admin" : "profile-badge profile-user"}>
+                  {authState.isAdmin ? "Admin" : "User"}
+                </span>
+                <button type="button" className="btn btn-secondary" onClick={handleLogout}>
+                  Logout
+                </button>
+              </>
             )}
           </nav>
         </header>
@@ -72,7 +77,7 @@ export default function App() {
         </main>
 
         <footer className="footer">
-          Simple Shop &copy; {new Date().getFullYear()}
+          ShopEasy &copy; {new Date().getFullYear()}
         </footer>
       </div>
     </BrowserRouter>
